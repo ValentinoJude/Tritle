@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tritle — Research. Compare. Buy Smarter.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Root ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2563EB;--blue-dark:#1D4ED8;--blue-light:#EFF6FF;--blue-mid:#DBEAFE;
+  --cyan:#06B6D4;--cyan-light:#ECFEFF;
+  --orange:#F97316;--orange-light:#FFF7ED;
+  --green:#16A34A;--green-light:#F0FDF4;
+  --red:#DC2626;--red-light:#FEF2F2;
+  --gray:#6B7280;--gray-light:#F9FAFB;--gray-border:#E5E7EB;
+  --text:#0F172A;--text-2:#475569;--text-3:#94A3B8;
+  --bg:#ffffff;--bg-2:#F8FAFC;--bg-3:#F1F5F9;
+  --radius:10px;--radius-lg:14px;--radius-xl:20px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shadow-md:0 4px 24px rgba(37,99,235,.12);
+  --transition:.18s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;cursor:pointer}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+input,textarea{font-family:'DM Sans',sans-serif}
+img{display:block;max-width:100%}
+/* ── Utilities ─────────────────────────────────── */
+.hidden{display:none!important}
+.page{display:none;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.2px}
+.tag-blue{background:var(--blue-mid);color:var(--blue-dark)}
+.tag-orange{background:var(--orange-light);color:#C2410C}
+.tag-green{background:var(--green-light);color:#15803D}
+.tag-cyan{background:var(--cyan-light);color:#0E7490}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;border:none;transition:var(--transition);white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--gray-border)}
+.btn-ghost:hover{background:var(--bg-2);border-color:#CBD5E1}
+.btn-cyan{background:var(--cyan);color:#fff}
+.btn-cyan:hover{background:#0891B2}
+.stars{color:var(--orange);font-size:13px}
+/* ── Nav ───────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:32px}
+.logo{font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--blue);cursor:pointer}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-link{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text-2);transition:var(--transition);cursor:pointer}
+.nav-link:hover,.nav-link.active{background:var(--blue-light);color:var(--blue)}
+.nav-search{flex:1;max-width:280px;position:relative}
+.nav-search input{width:100%;padding:8px 14px 8px 36px;border:1px solid var(--gray-border);border-radius:8px;font-size:13px;background:var(--bg-2);color:var(--text);outline:none;transition:var(--transition)}
+.nav-search input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.nav-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3)}
+.nav-cta{background:var(--blue);color:#fff;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;border:none;transition:var(--transition)}
+.nav-cta:hover{background:var(--blue-dark)}
+/* ── Hero ──────────────────────────────────────── */
+.hero{background:linear-gradient(135deg,#EFF6FF 0%,#ECFEFF 45%,#FFF7ED 100%);padding:72px 20px 64px;text-align:center;border-bottom:1px solid var(--gray-border)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:#DBEAFE;color:var(--blue-dark);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:.5px;text-transform:uppercase}
+.hero h1{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:16px;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero-sub{font-size:17px;color:var(--text-2);max-width:520px;margin:0 auto 32px;line-height:1.65}
+.hero-search{display:flex;max-width:580px;margin:0 auto 14px;background:#fff;border:1.5px solid var(--gray-border);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(37,99,235,.1);transition:var(--transition)}
+.hero-search:focus-within{border-color:var(--blue);box-shadow:0 4px 32px rgba(37,99,235,.15)}
+.hero-search input{flex:1;border:none;outline:none;padding:16px 20px;font-size:15px;background:transparent;color:var(--text)}
+.hero-search button{background:var(--blue);color:#fff;border:none;padding:0 24px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+.hero-search button:hover{background:var(--blue-dark)}
+.hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.hero-tag{background:#fff;border:1px solid var(--gray-border);color:var(--text-2);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:var(--transition)}
+.hero-tag:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.hero-ai-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);border:1.5px solid #86EFAC;color:#15803D;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);margin-top:10px}
+.hero-ai-btn:hover{background:#DCFCE7;transform:translateY(-1px)}
+/* ── Section Headers ───────────────────────────── */
+.section{padding:48px 20px}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.section-title{font-size:22px;font-weight:800;letter-spacing:-.6px}
+.section-sub{font-size:14px;color:var(--text-2);margin-top:4px}
+.see-all{font-size:13px;color:var(--blue);font-weight:600;cursor:pointer}
+.see-all:hover{text-decoration:underline}
+/* ── Category Grid ─────────────────────────────── */
+.cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.cat-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:20px 10px;text-align:center;cursor:pointer;transition:var(--transition)}
+.cat-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.cat-icon{font-size:28px;margin-bottom:10px}
+.cat-label{font-size:12px;font-weight:600;color:var(--text-2)}
+/* ── Product Cards ─────────────────────────────── */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:var(--transition)}
+.product-card:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-2px)}
+.product-img{height:160px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg-2),var(--bg-3));font-size:64px;position:relative}
+.product-badge{position:absolute;top:10px;left:10px}
+.product-body{padding:14px}
+.product-brand{font-size:11px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.product-name{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.product-rating{display:flex;align-items:center;gap:5px;margin-bottom:8px;font-size:12px;color:var(--text-2)}
+.product-price{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:12px}
+.product-price .old{font-size:13px;color:var(--text-3);text-decoration:line-through;font-weight:400;margin-left:6px}
+.product-btns{display:flex;gap:8px}
+.product-btns button{flex:1;padding:8px 0;border-radius:7px;font-size:12px;font-weight:600;border:none;transition:var(--transition)}
+.product-btns .p-compare{background:var(--bg-2);color:var(--text-2);border:1px solid var(--gray-border)}
+.product-btns .p-compare:hover{background:var(--blue-mid);color:var(--blue);border-color:var(--blue)}
+.product-btns .p-view{background:var(--blue);color:#fff}
+.product-btns .p-view:hover{background:var(--blue-dark)}
+/* ── AI Section ────────────────────────────────── */
+.ai-section{background:linear-gradient(135deg,#0F172A,#1E3A5F);border-radius:var(--radius-xl);padding:40px;color:#fff;margin-bottom:48px}
+.ai-section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.ai-dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-label{font-size:12px;font-weight:600;color:var(--cyan);letter-spacing:.5px;text-transform:uppercase}
+.ai-title{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.ai-sub{font-size:14px;color:#94A3B8;margin-bottom:28px;max-width:460px}
+.ai-chat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:20px;max-width:560px}
+.chat-bubble{margin-bottom:14px;display:flex;flex-direction:column}
+.chat-bubble.user{align-items:flex-end}
+.chat-bubble.ai{align-items:flex-start}
+.bubble-text{padding:10px 16px;border-radius:12px;font-size:13px;line-height:1.55;max-width:90%}
+.bubble-text.user{background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px}
+.bubble-text.ai{background:rgba(255,255,255,.08);color:#E2E8F0;border-radius:12px 12px 12px 4px;border:1px solid rgba(255,255,255,.1)}
+.ai-input-row{display:flex;gap:8px;margin-top:12px}
+.ai-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px 14px;font-size:13px;color:#fff;outline:none}
+.ai-input::placeholder{color:#64748B}
+.ai-input:focus{border-color:var(--cyan);background:rgba(255,255,255,.12)}
+.ai-send{background:var(--cyan);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600;transition:var(--transition)}
+.ai-send:hover{background:#0891B2}
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ai-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#CBD5E1;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;transition:var(--transition)}
+.ai-chip:hover{background:rgba(6,182,212,.15);border-color:var(--cyan);color:var(--cyan)}
+/* ── Compare Section ───────────────────────────── */
+.compare-section{background:var(--bg-2);border-radius:var(--radius-xl);padding:36px;border:1px solid var(--gray-border)}
+.compare-phones{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-bottom:28px}
+.compare-phone{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:20px;text-align:center}
+.compare-phone.a{border-top:3px solid var(--blue)}
+.compare-phone.b{border-top:3px solid var(--cyan)}
+.compare-phone-img{font-size:48px;margin-bottom:10px}
+.compare-phone-brand{font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px}
+.compare-phone-name{font-size:15px;font-weight:700;margin:4px 0}
+.compare-phone-price{font-size:18px;font-weight:800;color:var(--blue)}
+.vs-badge{font-size:18px;font-weight:800;color:var(--text-3);background:#fff;border:2px solid var(--gray-border);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.compare-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.compare-bar-label{font-size:12px;color:var(--text-2);width:90px;font-weight:500}
+.compare-bars{flex:1;display:flex;flex-direction:column;gap:4px}
+.bar-wrap{height:7px;background:var(--bg-3);border-radius:4px;overflow:hidden}
+.bar-fill-a{height:100%;background:var(--blue);border-radius:4px;transition:width 1s ease}
+.bar-fill-b{height:100%;background:var(--cyan);border-radius:4px;transition:width 1s ease}
+.bar-scores{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);font-weight:600;margin-top:2px}
+/* ── Reviews ───────────────────────────────────── */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:var(--transition)}
+.review-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--blue)}
+.review-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,var(--bg-2),var(--bg-3))}
+.review-body{padding:14px}
+.review-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.review-title{font-size:14px;font-weight:700;line-height:1.35;margin-bottom:6px}
+.review-author{font-size:12px;color:var(--text-2)}
+.review-score{font-size:11px;font-weight:700;background:var(--green-light);color:#15803D;padding:2px 8px;border-radius:6px}
+/* ── Price Tracker ─────────────────────────────── */
+.price-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.price-product{font-size:18px;font-weight:800;margin-bottom:6px}
+.price-current{font-size:32px;font-weight:800;color:var(--blue);line-height:1}
+.price-low{font-size:12px;color:var(--green);font-weight:600;margin-top:4px}
+.price-high{font-size:12px;color:var(--red);font-weight:600}
+.price-graph{width:100%;height:80px;margin-top:16px}
+/* ── Vendor Grid ───────────────────────────────── */
+.vendor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vendor-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)}
+.vendor-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+.vendor-logo{font-size:32px;margin-bottom:8px}
+.vendor-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.vendor-meta{font-size:12px;color:var(--text-2);margin-bottom:12px}
+/* ── Footer ────────────────────────────────────── */
+.footer{background:#0F172A;color:#94A3B8;padding:56px 20px 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:40px;margin-bottom:40px}
+.footer-logo{font-size:24px;font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:10px}
+.footer-logo span{color:var(--cyan)}
+.footer-tagline{font-size:13px;color:#64748B;line-height:1.6;max-width:220px;margin-bottom:18px}
+.footer-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.2);color:var(--cyan);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.footer-col h4{font-size:12px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:#64748B;margin-bottom:8px;cursor:pointer;transition:color var(--transition)}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #1E293B;padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#475569}
+/* ── Product Detail Page ───────────────────────── */
+.product-hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:48px 0;align-items:start}
+.product-gallery{background:linear-gradient(135deg,var(--bg-2),var(--bg-3));border-radius:var(--radius-xl);height:380px;display:flex;align-items:center;justify-content:center;font-size:120px;border:1px solid var(--gray-border)}
+.product-info .brand{font-size:13px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.product-info h1{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:12px}
+.product-info .rating-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.product-info .price{font-size:36px;font-weight:800;color:var(--blue);margin-bottom:20px}
+.ai-summary{background:linear-gradient(135deg,#EFF6FF,#ECFEFF);border:1.5px solid #BFDBFE;border-radius:var(--radius-lg);padding:20px;margin-bottom:20px}
+.ai-summary-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:700}
+.ai-summary p{font-size:13px;color:var(--text-2);line-height:1.6}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pros,.cons{border-radius:8px;padding:12px}
+.pros{background:var(--green-light);border:1px solid #BBF7D0}
+.cons{background:var(--red-light);border:1px solid #FECACA}
+.pros h5{color:#15803D;font-size:11px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.cons h5{color:var(--red);font-size:11px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.pros li,.cons li{font-size:12px;line-height:1.7;margin-left:14px;color:var(--text-2)}
+.action-btns{display:flex;gap:10px;margin-top:20px}
+.action-btns button{flex:1;padding:14px;border-radius:10px;font-size:14px;font-weight:700;border:none;transition:var(--transition)}
+.btn-buy{background:var(--blue);color:#fff}
+.btn-buy:hover{background:var(--blue-dark)}
+.btn-cmp{background:var(--bg-2);color:var(--text);border:1.5px solid var(--gray-border)}
+.btn-cmp:hover{border-color:var(--blue);color:var(--blue)}
+.specs-table{width:100%;border-collapse:collapse;margin-top:24px}
+.specs-table th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);padding:10px 14px;border-bottom:2px solid var(--gray-border)}
+.specs-table td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--gray-border)}
+.specs-table td:first-child{color:var(--text-2);font-weight:500;width:180px;background:var(--bg-2)}
+.specs-table tr:hover td{background:var(--blue-light)}
+/* ── Compare Page ──────────────────────────────── */
+.compare-page-select{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-bottom:32px}
+.compare-select-box{background:#fff;border:1.5px dashed var(--gray-border);border-radius:var(--radius-lg);padding:24px;text-align:center;cursor:pointer;transition:var(--transition)}
+.compare-select-box.selected{border-style:solid;border-color:var(--blue);background:var(--blue-light)}
+.compare-select-box:hover{border-color:var(--blue)}
+.compare-full-table{width:100%;border-collapse:collapse;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--gray-border)}
+.compare-full-table th{background:var(--bg-2);padding:14px 20px;text-align:left;font-size:12px;font-weight:700;border-bottom:1px solid var(--gray-border);color:var(--text-2)}
+.compare-full-table th.a{border-top:3px solid var(--blue);color:var(--blue)}
+.compare-full-table th.b{border-top:3px solid var(--cyan);color:#0E7490}
+.compare-full-table td{padding:12px 20px;font-size:13px;border-bottom:1px solid var(--gray-border)}
+.compare-full-table td:first-child{background:var(--bg-2);font-weight:600;color:var(--text-2);font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.compare-full-table tr:hover td{background:#FAFBFF}
+.win{font-weight:700;color:var(--blue)}
+.win-b{font-weight:700;color:#0E7490}
+/* ── AI Page ───────────────────────────────────── */
+.ai-page{background:linear-gradient(135deg,#0F172A,#1E3A5F);min-height:calc(100vh - 60px);display:flex;flex-direction:column}
+.ai-page-inner{max-width:760px;margin:0 auto;padding:40px 20px;flex:1;display:flex;flex-direction:column}
+.ai-page-header{text-align:center;margin-bottom:32px}
+.ai-page-title{font-size:32px;font-weight:800;color:#fff;letter-spacing:-.8px;margin-bottom:8px}
+.ai-page-sub{font-size:15px;color:#64748B}
+.ai-messages{flex:1;display:flex;flex-direction:column;gap:14px;margin-bottom:24px;max-height:480px;overflow-y:auto;padding:4px 0}
+.ai-messages::-webkit-scrollbar{width:4px}
+.ai-messages::-webkit-scrollbar-track{background:transparent}
+.ai-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+.msg-user{display:flex;justify-content:flex-end}
+.msg-ai{display:flex;justify-content:flex-start;gap:10px}
+.ai-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.msg-bubble-user{background:var(--blue);color:#fff;padding:11px 16px;border-radius:16px 16px 4px 16px;font-size:14px;max-width:72%;line-height:1.5}
+.msg-bubble-ai{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#E2E8F0;padding:11px 16px;border-radius:16px 16px 16px 4px;font-size:14px;max-width:80%;line-height:1.55}
+.ai-page-input{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:var(--radius-lg);padding:4px 4px 4px 16px;display:flex;gap:8px;align-items:center}
+.ai-page-input input{flex:1;background:transparent;border:none;outline:none;font-size:14px;color:#fff;padding:10px 0}
+.ai-page-input input::placeholder{color:#475569}
+.ai-page-input button{background:var(--cyan);color:#fff;border:none;border-radius:9px;padding:10px 18px;font-size:13px;font-weight:700;transition:var(--transition)}
+.ai-page-input button:hover{background:#0891B2}
+.suggested-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.s-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:var(--transition)}
+.s-chip:hover{background:rgba(6,182,212,.15);border-color:var(--cyan);color:var(--cyan)}
+.typing-indicator{display:flex;gap:4px;padding:11px 16px}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:#64748B;animation:typing .8s infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+/* ── Reviews Page ──────────────────────────────── */
+.reviews-page{padding:48px 0}
+.reviews-hero{text-align:center;margin-bottom:48px}
+.reviews-grid-full{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card-full{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:var(--transition)}
+.review-card-full:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08);border-color:var(--blue)}
+.review-card-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,var(--bg-2),var(--bg-3))}
+.review-card-body{padding:18px}
+.review-card-category{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);margin-bottom:6px}
+.review-card-title{font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.35}
+.review-card-excerpt{font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:12px}
+.review-card-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-3)}
+/* ── Toast ─────────────────────────────────────── */
+.toast{position:fixed;bottom:24px;right:24px;background:#0F172A;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;z-index:999;transform:translateY(80px);opacity:0;transition:.3s cubic-bezier(.4,0,.2,1)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+/* ── Back button ───────────────────────────────── */
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;padding:6px 0;transition:var(--transition)}
+.back-btn:hover{color:var(--blue)}
+/* ── Divider ───────────────────────────────────── */
+.divider{height:1px;background:var(--gray-border);margin:0}
+/* ── Responsive ────────────────────────────────── */
+@media(max-width:900px){
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .vendor-grid{grid-template-columns:repeat(2,1fr)}
+  .review-grid,.reviews-grid-full{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:24px}
+  .product-hero{grid-template-columns:1fr}
+  .compare-phones{grid-template-columns:1fr auto 1fr}
+  .hero h1{font-size:38px}
+}
+@media(max-width:600px){
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .product-grid{grid-template-columns:1fr}
+  .review-grid,.reviews-grid-full{grid-template-columns:1fr}
+  .vendor-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .nav-search{display:none}
+  .hero h1{font-size:30px;letter-spacing:-1px}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">tri<span>tle</span></div>
+    <div class="nav-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search electronics..." id="nav-search-input" onkeydown="if(event.key==='Enter')doSearch(this.value)"/>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link" id="nl-home" onclick="showPage('home')">Home</div>
+      <div class="nav-link" id="nl-compare" onclick="showPage('compare')">Compare</div>
+      <div class="nav-link" id="nl-reviews" onclick="showPage('reviews')">Reviews</div>
+      <div class="nav-link" id="nl-ai" onclick="showPage('ai')">AI Assistant</div>
+    </div>
+    <button class="nav-cta" onclick="showToast('Sign up coming soon!')">Sign up free</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE: HOME                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">✦ AI-Powered Electronics Research Platform</div>
+    <h1>Research. Compare.<br><em>Buy Smarter.</em></h1>
+    <p class="hero-sub">Discover electronics, compare specifications, get AI-powered recommendations, and shop with confidence — all in one place.</p>
+    <div class="hero-search">
+      <input type="text" id="hero-search" placeholder='Try "iPhone 18 Pro" or "JBL Boombox 4"...' onkeydown="if(event.key==='Enter')doSearch(this.value)"/>
+      <button onclick="doSearch(document.getElementById('hero-search').value)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+    <div class="hero-tags">
+      <div class="hero-tag" onclick="showProduct('iphone18')">📱 iPhone 18 Pro</div>
+      <div class="hero-tag" onclick="showProduct('s28ultra')">📱 Galaxy S28 Ultra</div>
+      <div class="hero-tag" onclick="showProduct('jbl4')">🔊 JBL Boombox 4</div>
+      <div class="hero-tag" onclick="showProduct('xm7')">🎧 Sony XM7</div>
+      <div class="hero-tag" onclick="showPage('ai')">🤖 Ask Tritle AI</div>
+    </div>
+    <br>
+    <button class="hero-ai-btn" onclick="showPage('ai')">🤖 Ask Tritle AI — Get Instant Recommendations</button>
+  </div>
+
+  <!-- Categories -->
+  <div class="section" style="background:var(--bg-2);border-bottom:1px solid var(--gray-border)">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Browse by Category</div>
+          <div class="section-sub">Find exactly what you're looking for</div>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="showToast('Browsing Smartphones...')"><div class="cat-icon">📱</div><div class="cat-label">Smartphones</div></div>
+        <div class="cat-card" onclick="showToast('Browsing Laptops...')"><div class="cat-icon">💻</div><div class="cat-label">Laptops</div></div>
+        <div class="cat-card" onclick="showToast('Browsing TVs...')"><div class="cat-icon">📺</div><div class="cat-label">TVs</div></div>
+        <div class="cat-card" onclick="showToast('Browsing Speakers...')"><div class="cat-icon">🔊</div><div class="cat-label">Speakers</div></div>
+        <div class="cat-card" onclick="showToast('Browsing Earbuds...')"><div class="cat-icon">🎧</div><div class="cat-label">Earbuds</div></div>
+        <div class="cat-card" onclick="showToast('Browsing Smartwatches...')"><div class="cat-icon">⌚</div><div class="cat-label">Watches</div></div>
+        <div class="cat-card" onclick="showToast('Browsing Gaming...')"><div class="cat-icon">🎮</div><div class="cat-label">Gaming</div></div>
+        <div class="cat-card" onclick="showToast('Browsing Accessories...')"><div class="cat-icon">🔌</div><div class="cat-label">Accessories</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Products -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🔥 Trending Products</div>
+          <div class="section-sub">Handpicked by Tritle AI this week</div>
+        </div>
+        <div class="see-all" onclick="showToast('All products coming soon!')">See all →</div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card" onclick="showProduct('iphone18')">
+          <div class="product-img">📱<div class="product-badge"><span class="tag tag-blue">#1 Camera</span></div></div>
+          <div class="product-body">
+            <div class="product-brand">Apple</div>
+            <div class="product-name">iPhone 18 Pro</div>
+            <div class="product-rating"><span class="stars">★★★★★</span> <span>4.9 <span style="color:var(--text-3)">(2,148)</span></span></div>
+            <div class="product-price">$1,199 <span class="old">$1,249</span></div>
+            <div class="product-btns">
+              <button class="p-compare" onclick="event.stopPropagation();addToCompare('iphone18')">+ Compare</button>
+              <button class="p-view" onclick="event.stopPropagation();showProduct('iphone18')">View →</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" onclick="showProduct('s28ultra')">
+          <div class="product-img">📱<div class="product-badge"><span class="tag tag-cyan">AI Powerhouse</span></div></div>
+          <div class="product-body">
+            <div class="product-brand">Samsung</div>
+            <div class="product-name">Galaxy S28 Ultra</div>
+            <div class="product-rating"><span class="stars">★★★★★</span> <span>4.8 <span style="color:var(--text-3)">(1,823)</span></span></div>
+            <div class="product-price">$1,299</div>
+            <div class="product-btns">
+              <button class="p-compare" onclick="event.stopPropagation();addToCompare('s28ultra')">+ Compare</button>
+              <button class="p-view" onclick="event.stopPropagation();showProduct('s28ultra')">View →</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" onclick="showProduct('jbl4')">
+          <div class="product-img">🔊<div class="product-badge"><span class="tag tag-orange">Best Bass</span></div></div>
+          <div class="product-body">
+            <div class="product-brand">JBL</div>
+            <div class="product-name">Boombox 4</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span> <span>4.7 <span style="color:var(--text-3)">(943)</span></span></div>
+            <div class="product-price">$449</div>
+            <div class="product-btns">
+              <button class="p-compare" onclick="event.stopPropagation();addToCompare('jbl4')">+ Compare</button>
+              <button class="p-view" onclick="event.stopPropagation();showProduct('jbl4')">View →</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" onclick="showProduct('xm7')">
+          <div class="product-img">🎧<div class="product-badge"><span class="tag tag-green">#1 ANC</span></div></div>
+          <div class="product-body">
+            <div class="product-brand">Sony</div>
+            <div class="product-name">WH-1000XM7</div>
+            <div class="product-rating"><span class="stars">★★★★★</span> <span>4.9 <span style="color:var(--text-3)">(3,241)</span></span></div>
+            <div class="product-price">$349 <span class="old">$399</span></div>
+            <div class="product-btns">
+              <button class="p-compare" onclick="event.stopPropagation();addToCompare('xm7')">+ Compare</button>
+              <button class="p-view" onclick="event.stopPropagation();showProduct('xm7')">View →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- AI Section -->
+  <div class="section">
+    <div class="container">
+      <div class="ai-section">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+          <div>
+            <div class="ai-section-header"><div class="ai-dot"></div><div class="ai-label">AI Assistant</div></div>
+            <div class="ai-title">Meet Tritle AI</div>
+            <div class="ai-sub">Tell us your budget, needs, and preferences. Our AI recommends the perfect device for you in seconds.</div>
+            <div class="ai-chips">
+              <div class="ai-chip" onclick="showPage('ai')">📸 Best camera phone under $400</div>
+              <div class="ai-chip" onclick="showPage('ai')">🔋 Longest battery life laptop</div>
+              <div class="ai-chip" onclick="showPage('ai')">🎵 Best wireless speaker</div>
+              <div class="ai-chip" onclick="showPage('ai')">💼 Budget smartphone Uganda</div>
+            </div>
+            <br>
+            <button class="btn btn-cyan" onclick="showPage('ai')" style="margin-top:8px">Try Tritle AI →</button>
+          </div>
+          <div class="ai-chat">
+            <div class="chat-bubble user"><div class="bubble-text user">I have $400 and want a phone with a great camera 📸</div></div>
+            <div class="chat-bubble ai"><div class="bubble-text ai">Based on your budget and camera priority, I recommend:<br><br>🥇 <strong>Redmi Note 17 Pro</strong> — 200MP main camera, AMOLED, $389<br>🥈 <strong>Galaxy A58</strong> — 50MP OIS, clean UI, $375<br>🥉 <strong>Nothing Phone 4a</strong> — Unique design, 50MP, $399</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Section -->
+  <div class="section" style="background:var(--bg-2);border-top:1px solid var(--gray-border);border-bottom:1px solid var(--gray-border)">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">⚡ Head-to-Head Comparison</div>
+          <div class="section-sub">See how the best flagships of 2026 compare</div>
+        </div>
+        <button class="btn btn-ghost" onclick="showPage('compare')">Full compare tool →</button>
+      </div>
+      <div class="compare-section">
+        <div class="compare-phones">
+          <div class="compare-phone a">
+            <div class="compare-phone-img">📱</div>
+            <div class="compare-phone-brand">Samsung</div>
+            <div class="compare-phone-name">Galaxy S28 Ultra</div>
+            <div class="compare-phone-price">$1,299</div>
+          </div>
+          <div><div class="vs-badge">VS</div></div>
+          <div class="compare-phone b">
+            <div class="compare-phone-img">📱</div>
+            <div class="compare-phone-brand">Apple</div>
+            <div class="compare-phone-name">iPhone 18 Pro</div>
+            <div class="compare-phone-price">$1,199</div>
+          </div>
+        </div>
+        <div id="home-compare-bars"></div>
+        <div style="text-align:center;margin-top:20px">
+          <button class="btn btn-primary" onclick="showPage('compare')">See full comparison →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Teaser -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">📝 Latest Reviews</div>
+          <div class="section-sub">Expert picks and in-depth analysis</div>
+        </div>
+        <div class="see-all" onclick="showPage('reviews')">All reviews →</div>
+      </div>
+      <div class="review-grid">
+        <div class="review-card" onclick="showPage('reviews')">
+          <div class="review-img">📱</div>
+          <div class="review-body">
+            <div class="review-meta"><span class="tag tag-blue">Smartphone</span><div class="review-score">9.5/10</div></div>
+            <div class="review-title">iPhone 18 Pro Max — The camera benchmark everyone else will chase</div>
+            <div class="review-author">By Valentino T. · June 2026</div>
+          </div>
+        </div>
+        <div class="review-card" onclick="showPage('reviews')">
+          <div class="review-img">🔊</div>
+          <div class="review-body">
+            <div class="review-meta"><span class="tag tag-orange">Speaker</span><div class="review-score">9.1/10</div></div>
+            <div class="review-title">JBL Boombox 4 Review — Louder, Longer, Better in Every Way</div>
+            <div class="review-author">By Tech Team · May 2026</div>
+          </div>
+        </div>
+        <div class="review-card" onclick="showPage('reviews')">
+          <div class="review-img">💡</div>
+          <div class="review-body">
+            <div class="review-meta"><span class="tag tag-cyan">Buyer's Guide</span><div class="review-score">Guide</div></div>
+            <div class="review-title">Best Budget Phones in Uganda 2026 — Under UGX 1.5M</div>
+            <div class="review-author">By Tritle Team · June 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendors -->
+  <div class="section" style="background:var(--bg-2);border-top:1px solid var(--gray-border)">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🛒 Trusted Vendors</div>
+          <div class="section-sub">Shop from verified electronics sellers</div>
+        </div>
+      </div>
+      <div class="vendor-grid">
+        <div class="vendor-card" onclick="showToast('Visiting Gadget Genesis...')"><div class="vendor-logo">🏪</div><div class="vendor-name">Gadget Genesis</div><div class="vendor-meta">⭐ 4.9 · 340 products · Kampala</div><button class="btn btn-primary" style="width:100%;justify-content:center">Visit Store</button></div>
+        <div class="vendor-card" onclick="showToast('Visiting TechHub UG...')"><div class="vendor-logo">🏬</div><div class="vendor-name">TechHub UG</div><div class="vendor-meta">⭐ 4.7 · 520 products · Kampala</div><button class="btn btn-primary" style="width:100%;justify-content:center">Visit Store</button></div>
+        <div class="vendor-card" onclick="showToast('Visiting Mobile World...')"><div class="vendor-logo">📦</div><div class="vendor-name">Mobile World</div><div class="vendor-meta">⭐ 4.6 · 210 products · Kampala</div><button class="btn btn-primary" style="width:100%;justify-content:center">Visit Store</button></div>
+        <div class="vendor-card" onclick="showToast('Visiting iCentric...')"><div class="vendor-logo">🖥️</div><div class="vendor-name">iCentric</div><div class="vendor-meta">⭐ 4.8 · 190 products · Kampala</div><button class="btn btn-primary" style="width:100%;justify-content:center">Visit Store</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">tri<span>tle</span></div>
+          <div class="footer-tagline">AI-powered electronics research and discovery. Know before you buy.</div>
+          <div class="footer-badge">🇺🇬 Built in Uganda</div>
+        </div>
+        <div class="footer-col"><h4>Products</h4><a onclick="showToast('Smartphones')">Smartphones</a><a onclick="showToast('Laptops')">Laptops</a><a onclick="showToast('Speakers')">Speakers</a><a onclick="showToast('TVs')">Smart TVs</a></div>
+        <div class="footer-col"><h4>Tools</h4><a onclick="showPage('compare')">Compare</a><a onclick="showPage('reviews')">Reviews</a><a onclick="showPage('ai')">AI Assistant</a><a onclick="showToast('Price Tracker')">Price Tracker</a></div>
+        <div class="footer-col"><h4>Company</h4><a onclick="showToast('About Tritle')">About Us</a><a onclick="showToast('Careers')">Careers</a><a onclick="showToast('Press')">Press</a><a onclick="showToast('Advertise')">Advertise</a></div>
+        <div class="footer-col"><h4>Legal</h4><a onclick="showToast('Privacy Policy')">Privacy Policy</a><a onclick="showToast('Terms')">Terms of Use</a><a onclick="showToast('Cookie Policy')">Cookie Policy</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Tritle Technologies Ltd. All rights reserved.</span>
+        <span>Part of the <strong style="color:#94A3B8">Tritle</strong> family of products</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE: PRODUCT DETAIL                          -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page" id="page-product">
+  <div class="container" style="padding-top:32px;padding-bottom:64px">
+    <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
+    <div class="product-hero" id="product-detail-content">
+      <!-- filled by JS -->
+    </div>
+    <div style="margin-top:48px">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:20px">Full Specifications</h2>
+      <table class="specs-table" id="product-specs-table"></table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE: COMPARE                                 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page" id="page-compare">
+  <div class="container" style="padding-top:40px;padding-bottom:64px">
+    <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
+    <div style="margin-bottom:28px">
+      <h1 style="font-size:28px;font-weight:800;letter-spacing:-.6px">Compare Devices</h1>
+      <p style="color:var(--text-2);margin-top:6px">Select two devices to compare side by side</p>
+    </div>
+    <div class="compare-page-select">
+      <div class="compare-select-box selected" id="cp-a" onclick="cycleCmp('a')">
+        <div style="font-size:48px;margin-bottom:10px" id="cp-a-icon">📱</div>
+        <div style="font-size:15px;font-weight:700" id="cp-a-name">Galaxy S28 Ultra</div>
+        <div style="font-size:13px;color:var(--text-2);margin-top:4px" id="cp-a-price">$1,299</div>
+        <div style="font-size:11px;color:var(--blue);margin-top:8px;font-weight:600">Click to change →</div>
+      </div>
+      <div style="text-align:center"><div class="vs-badge" style="margin:0 auto">VS</div></div>
+      <div class="compare-select-box selected" id="cp-b" onclick="cycleCmp('b')">
+        <div style="font-size:48px;margin-bottom:10px" id="cp-b-icon">📱</div>
+        <div style="font-size:15px;font-weight:700" id="cp-b-name">iPhone 18 Pro</div>
+        <div style="font-size:13px;color:var(--text-2);margin-top:4px" id="cp-b-price">$1,199</div>
+        <div style="font-size:11px;color:var(--cyan);margin-top:8px;font-weight:600">Click to change →</div>
+      </div>
+    </div>
+    <table class="compare-full-table" id="compare-full-table"></table>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE: AI ASSISTANT                            -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page ai-page" id="page-ai">
+  <div class="ai-page-inner">
+    <div class="ai-page-header">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.2);color:var(--cyan);padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:16px;letter-spacing:.5px;text-transform:uppercase">
+        <div class="ai-dot"></div> AI Online
+      </div>
+      <div class="ai-page-title">Tritle AI</div>
+      <div class="ai-page-sub">Ask anything. Get the perfect recommendation.</div>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="msg-ai">
+        <div class="ai-avatar">T</div>
+        <div class="msg-bubble-ai">👋 Hi! I'm Tritle AI. Tell me what device you're looking for, your budget, and what matters most to you — I'll find the perfect match.<br><br>Examples:<br>• "Best phone under $300 for photography"<br>• "Laptop for video editing under $800"<br>• "Wireless earbuds with long battery life"</div>
+      </div>
+    </div>
+    <div class="suggested-chips" id="ai-suggested">
+      <div class="s-chip" onclick="sendAiMsg('Best camera phone under $400')">📸 Best camera phone under $400</div>
+      <div class="s-chip" onclick="sendAiMsg('Laptop for students under $600')">💻 Student laptop under $600</div>
+      <div class="s-chip" onclick="sendAiMsg('Best wireless earbuds for workouts')">🎧 Workout earbuds</div>
+      <div class="s-chip" onclick="sendAiMsg('Budget smartphone available in Uganda under UGX 1.5 million')">🇺🇬 Budget phone in Uganda</div>
+    </div>
+    <div class="ai-page-input">
+      <input type="text" id="ai-input" placeholder="Ask Tritle AI anything..." onkeydown="if(event.key==='Enter')sendAiMsg()"/>
+      <button onclick="sendAiMsg()">Send →</button>
+    </div>
+    <div style="text-align:center;margin-top:12px;font-size:11px;color:#334155">Tritle AI · Powered by real-time specs data & expert analysis</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE: REVIEWS                                 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page" id="page-reviews">
+  <div class="container">
+    <div class="reviews-page">
+      <div class="reviews-hero">
+        <h1 style="font-size:36px;font-weight:800;letter-spacing:-.8px;margin-bottom:10px">Expert Reviews</h1>
+        <p style="color:var(--text-2);font-size:16px;max-width:520px;margin:0 auto">In-depth, hands-on reviews written by electronics experts. No paid placements. Just honest opinions.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+        <button class="btn btn-primary" onclick="filterReviews('all')">All</button>
+        <button class="btn btn-ghost" onclick="filterReviews('smartphone')">📱 Smartphones</button>
+        <button class="btn btn-ghost" onclick="filterReviews('speaker')">🔊 Speakers</button>
+        <button class="btn btn-ghost" onclick="filterReviews('audio')">🎧 Audio</button>
+        <button class="btn btn-ghost" onclick="filterReviews('guide')">📋 Buyer's Guides</button>
+      </div>
+      <div class="reviews-grid-full" id="reviews-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toast-msg"></span></div>
+
+<script>
+// ── Data ──────────────────────────────────────────
+const products = {
+  iphone18:{icon:'📱',brand:'Apple',name:'iPhone 18 Pro',price:'$1,199',oldPrice:'$1,249',rating:'4.9',reviews:'2,148',tag:'#1 Camera 2026',tagClass:'tag-blue',summary:'The iPhone 18 Pro redefines what a smartphone camera can do. With its 48MP triple-camera system and Apple Intelligence on-device AI, it\'s the most capable iPhone ever made.',pros:['Best-in-class camera system','Apple Intelligence AI features','Titanium build quality','Fastest chip on any phone','6 years of software updates'],cons:['Starts at $1,199 — expensive','No expandable storage','USB-C still limited vs Android','No stylus support'],specs:[['Display','6.3" ProMotion LTPO OLED · 2556×1179 · 120Hz'],['Processor','A19 Bionic (3nm+)'],['RAM','8GB'],['Storage','128GB / 256GB / 512GB / 1TB'],['Main Camera','48MP f/1.78 · Sensor-shift OIS'],['Ultra-wide','12MP f/2.2 · 120° FoV'],['Telephoto','12MP f/2.8 · 5× optical zoom'],['Battery','3,274 mAh'],['Charging','27W wired · 25W MagSafe · USB-C'],['OS','iOS 19'],['Build','Titanium frame · Ceramic shield front'],['Water Resistance','IP68 · 6m/30min'],['Price','$1,199 (128GB)']],compare:{Camera:92,Battery:78,Display:90,Performance:98,Value:72}},
+  s28ultra:{icon:'📱',brand:'Samsung',name:'Galaxy S28 Ultra',price:'$1,299',oldPrice:null,rating:'4.8',reviews:'1,823',tag:'AI Powerhouse',tagClass:'tag-cyan',summary:'The Galaxy S28 Ultra is Samsung\'s most powerful and feature-packed flagship. With Galaxy AI built in, a 200MP camera system, and the included S Pen, it\'s a productivity beast.',pros:['200MP main camera — insane detail','Built-in S Pen stylus','Galaxy AI suite features','6.8" stunning display','7 years OS + security updates'],cons:['$1,299 is very expensive','Bulky and heavy (232g)','S Pen functionality limited','One UI has a learning curve'],specs:[['Display','6.8" Dynamic AMOLED 2X · 3088×1440 · 120Hz'],['Processor','Snapdragon 8 Elite (3nm)'],['RAM','12GB'],['Storage','256GB / 512GB / 1TB'],['Main Camera','200MP f/1.7 · OIS · PDAF'],['Ultra-wide','12MP f/2.2 · 120° FoV'],['Telephoto','50MP f/3.4 · 5× optical'],['Battery','5,000 mAh'],['Charging','45W wired · 15W wireless · 4.5W reverse'],['OS','One UI 7 / Android 15'],['Build','Armor Aluminum · Corning Gorilla Armor'],['S Pen','Built-in stylus · 2.8ms latency'],['Price','$1,299 (256GB)']],compare:{Camera:95,Battery:88,Display:97,Performance:96,Value:68}},
+  jbl4:{icon:'🔊',brand:'JBL',name:'Boombox 4',price:'$449',oldPrice:null,rating:'4.7',reviews:'943',tag:'Best Bass',tagClass:'tag-orange',summary:'The JBL Boombox 4 is the ultimate party speaker. With massive bass output, 24-hour battery life, and IP67 water resistance, it\'s built for outdoor adventures.',pros:['Thunderous bass output','24-hour battery life','IP67 waterproof rating','Dual USB-A charging ports','Party Boost for linking speakers'],cons:['Expensive at $449','Very heavy (5.4kg)','No 360° sound field','Bluetooth only — no Wi-Fi'],specs:[['Type','Portable Bluetooth Speaker'],['Drivers','2× woofers + 2× tweeters'],['Output Power','80W RMS total'],['Frequency Response','40Hz – 20kHz'],['Battery','24 hours at moderate volume'],['Charging','USB-C · 6.5 hours to full'],['Connectivity','Bluetooth 5.3 · Aux 3.5mm'],['Water Resistance','IP67'],['Weight','5.4 kg'],['Dimensions','480 × 215 × 240 mm'],['Special Features','Party Boost · Speakerphone · JBL Portable App'],['Price','$449']],compare:{Sound:94,Battery:91,Build:95,Value:78,Portability:60}},
+  xm7:{icon:'🎧',brand:'Sony',name:'WH-1000XM7',price:'$349',oldPrice:'$399',rating:'4.9',reviews:'3,241',tag:'#1 ANC Headphones',tagClass:'tag-green',summary:'The Sony WH-1000XM7 continues to set the gold standard for noise-cancelling headphones. Best-in-class ANC, 40-hour battery, and crystal-clear call quality make this a no-brainer.',pros:['Best ANC in any headphones','40-hour battery life','Exceptional call quality','Premium comfort for long sessions','Multipoint — connect 2 devices'],cons:['$349 is pricey for headphones','Plastic build at this price point','Touch controls take getting used to','No AUX port on new model'],specs:[['Type','Over-ear wireless headphones'],['Driver','30mm dynamic'],['ANC','AI-powered LDAC HD ANC'],['Battery','40 hours (ANC on) · 50 hours (off)'],['Charging','USB-C · 3 hours full · 3min = 3hrs'],['Connectivity','Bluetooth 5.3 · Multipoint (2 devices)'],['Codec Support','LDAC · AAC · SBC'],['Microphone','8-mic array · AI noise reduction'],['Foldable','Yes — flat fold travel case'],['Weight','254g'],['Special Features','Speak-to-Chat · Wear detection · Quick Attention'],['Price','$349']],compare:{Sound:95,ANC:99,Battery:96,Comfort:92,Value:85}}
+};
+
+const reviewsData=[
+  {cat:'smartphone',icon:'📱',category:'Smartphone Review',title:'iPhone 18 Pro Max — The Camera Benchmark Others Will Chase',excerpt:'Apple\'s best camera phone raises the bar impossibly high with its 48MP quad-camera system and on-device AI processing.',author:'Valentino T.',date:'June 2026',score:'9.5/10'},
+  {cat:'speaker',icon:'🔊',category:'Speaker Review',title:'JBL Boombox 4 Review — Louder, Longer, Better in Every Way',excerpt:'JBL has outdone itself with the Boombox 4. The bass output is genuinely shocking. It\'s the party speaker to beat in 2026.',author:'Tritle Tech Team',date:'May 2026',score:'9.1/10'},
+  {cat:'audio',icon:'🎧',category:'Headphones Review',title:'Sony WH-1000XM7 — Still the King of Noise Cancellation',excerpt:'After two years at the top, the XM7 still has no real challenger. The AI-powered ANC is in a class of its own.',author:'David K.',date:'April 2026',score:'9.4/10'},
+  {cat:'smartphone',icon:'📱',category:'Smartphone Review',title:'Samsung Galaxy S28 Ultra — The Ultimate Android Flagship',excerpt:'Samsung packs in everything: S Pen, 200MP camera, Galaxy AI, and a display that makes every other phone look average.',author:'Sarah M.',date:'June 2026',score:'9.2/10'},
+  {cat:'guide',icon:'💡',category:"Buyer's Guide",title:'Best Budget Smartphones in Uganda 2026 — Under UGX 1.5M',excerpt:'We tested 12 budget phones available in Kampala. Here are the top picks that deliver serious value without breaking the bank.',author:'Tritle Uganda Team',date:'June 2026',score:'Guide'},
+  {cat:'guide',icon:'💡',category:"Buyer's Guide",title:'Best Wireless Speakers Under $200 in 2026 — Ranked',excerpt:'You don\'t need to spend $449 on a great speaker. We rank the best options under $200, from JBL to Marshall to Bose.',author:'James O.',date:'May 2026',score:'Guide'},
+];
+
+const compareDevices = [
+  {key:'s28ultra',icon:'📱',name:'Galaxy S28 Ultra',price:'$1,299'},
+  {key:'iphone18',icon:'📱',name:'iPhone 18 Pro',price:'$1,199'},
+  {key:'jbl4',icon:'🔊',name:'JBL Boombox 4',price:'$449'},
+  {key:'xm7',icon:'🎧',name:'WH-1000XM7',price:'$349'},
+];
+
+let cmpState = {a:'s28ultra',b:'iphone18'};
+
+// ── Router ────────────────────────────────────────
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(el=>el.classList.remove('active'));
+  const nl=document.getElementById('nl-'+p);
+  if(nl)nl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='home')renderHomeCompare();
+  if(p==='compare')renderComparePage();
+  if(p==='reviews')renderReviews('all');
+}
+
+// ── Product Detail ────────────────────────────────
+function showProduct(key){
+  const p=products[key];
+  const el=document.getElementById('product-detail-content');
+  el.innerHTML=`
+    <div class="product-gallery">${p.icon}</div>
+    <div class="product-info">
+      <div class="brand">${p.brand}</div>
+      <h1>${p.name}</h1>
+      <div class="rating-row"><span class="stars">★★★★★</span><span style="font-size:14px;font-weight:600">${p.rating}</span><span style="font-size:13px;color:var(--text-2)">(${p.reviews} reviews)</span><span class="tag ${p.tagClass}">${p.tag}</span></div>
+      <div class="price">${p.price}${p.oldPrice?`<span style="font-size:16px;color:var(--text-3);text-decoration:line-through;font-weight:400;margin-left:10px">${p.oldPrice}</span>`:''}</div>
+      <div class="ai-summary">
+        <div class="ai-summary-header">🤖 What Tritle AI Thinks</div>
+        <p>${p.summary}</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>✓ Pros</h5><ul>${p.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+          <div class="cons"><h5>✗ Cons</h5><ul>${p.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        </div>
+      </div>
+      <div class="action-btns">
+        <button class="btn-buy" onclick="showToast('Finding best price for ${p.name}...')">🛒 Find Best Price</button>
+        <button class="btn-cmp" onclick="addToCompare('${key}');showPage('compare')">⚖ Compare</button>
+      </div>
+    </div>`;
+  const specTbl=document.getElementById('product-specs-table');
+  specTbl.innerHTML=`<tr><th>Specification</th><th>Details</th></tr>`+p.specs.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  showPage('product');
+}
+
+// ── Search ────────────────────────────────────────
+function doSearch(val){
+  if(!val.trim()){return;}
+  const v=val.toLowerCase();
+  if(v.includes('iphone')||v.includes('apple'))return showProduct('iphone18');
+  if(v.includes('samsung')||v.includes('s28')||v.includes('ultra'))return showProduct('s28ultra');
+  if(v.includes('jbl')||v.includes('boombox')||v.includes('speaker'))return showProduct('jbl4');
+  if(v.includes('sony')||v.includes('xm7')||v.includes('headphone'))return showProduct('xm7');
+  showToast('Searching for "'+val+'"...');
+}
+
+// ── Home Compare Bars ─────────────────────────────
+function renderHomeCompare(){
+  const a=products.s28ultra.compare,b=products.iphone18.compare;
+  const cats=['Camera','Battery','Display','Performance','Value'];
+  const el=document.getElementById('home-compare-bars');
+  if(!el)return;
+  el.innerHTML=cats.map(c=>`
+    <div class="compare-bar-row">
+      <div class="compare-bar-label">${c}</div>
+      <div style="flex:1">
+        <div class="compare-bars">
+          <div class="bar-wrap"><div class="bar-fill-a" style="width:${a[c]}%"></div></div>
+          <div class="bar-wrap"><div class="bar-fill-b" style="width:${b[c]}%"></div></div>
+        </div>
+        <div class="bar-scores"><span style="color:var(--blue)">${a[c]}</span><span style="color:#0E7490">${b[c]}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ── Compare Page ──────────────────────────────────
+function cycleCmp(side){
+  const keys=Object.keys(products);
+  const cur=cmpState[side];
+  const idx=keys.indexOf(cur);
+  cmpState[side]=keys[(idx+1)%keys.length];
+  renderComparePage();
+}
+function addToCompare(key){
+  cmpState.b=key;
+  showToast('Added to compare!');
+}
+function renderComparePage(){
+  const a=products[cmpState.a],b=products[cmpState.b];
+  document.getElementById('cp-a-icon').textContent=a.icon;
+  document.getElementById('cp-a-name').textContent=a.name;
+  document.getElementById('cp-a-price').textContent=a.price;
+  document.getElementById('cp-b-icon').textContent=b.icon;
+  document.getElementById('cp-b-name').textContent=b.name;
+  document.getElementById('cp-b-price').textContent=b.price;
+  const rows=[['Brand',a.brand,b.brand],['Price',a.price,b.price],['Rating',a.rating+'/5 ⭐',b.rating+'/5 ⭐'],['Tag',a.tag,b.tag],...a.specs.slice(0,8)];
+  const brows=Object.fromEntries(b.specs);
+  const arows=Object.fromEntries(a.specs);
+  const allKeys=[...new Set([...a.specs.map(x=>x[0]),...b.specs.map(x=>x[0])])];
+  const tbl=document.getElementById('compare-full-table');
+  tbl.innerHTML=`<tr><th>Spec</th><th class="a">${a.icon} ${a.name}</th><th class="b">${b.icon} ${b.name}</th></tr>`
+    +[['Price',a.price,b.price],['Rating',a.rating+'/5',b.rating+'/5'],['Tag',`<span class="tag ${a.tagClass}">${a.tag}</span>`,`<span class="tag ${b.tagClass}">${b.tag}</span>`]]
+    .concat(allKeys.map(k=>[k,arows[k]||'—',brows[k]||'—']))
+    .map(([k,av,bv])=>`<tr><td>${k}</td><td>${av||'—'}</td><td>${bv||'—'}</td></tr>`).join('');
+}
+
+// ── Reviews ───────────────────────────────────────
+function renderReviews(filter){
+  const data=filter==='all'?reviewsData:reviewsData.filter(r=>r.cat===filter);
+  const el=document.getElementById('reviews-grid');
+  el.innerHTML=data.map(r=>`
+    <div class="review-card-full" onclick="showToast('Opening: ${r.title.substring(0,30)}...')">
+      <div class="review-card-img">${r.icon}</div>
+      <div class="review-card-body">
+        <div class="review-card-category">${r.category}</div>
+        <div class="review-card-title">${r.title}</div>
+        <div class="review-card-excerpt">${r.excerpt}</div>
+        <div class="review-card-footer">
+          <span>By ${r.author} · ${r.date}</span>
+          <span class="tag tag-${r.score.includes('/')?' tag-blue':'tag-green'}" style="font-size:10px">${r.score}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function filterReviews(f){renderReviews(f);}
+
+// ── AI Chat ───────────────────────────────────────
+const aiResponses={
+  'camera':{text:'For camera performance, here are my top picks:\n\n📸 <strong>iPhone 18 Pro</strong> — $1,199 · Best-in-class video + photos\n📸 <strong>Galaxy S28 Ultra</strong> — $1,299 · 200MP main sensor\n📸 <strong>Pixel 10 Pro</strong> — $999 · Google AI magic shots\n\nFor under $400: <strong>Redmi Note 17 Pro</strong> (200MP) or <strong>Nothing Phone 4a</strong>.'},
+  'budget':{text:'Great budget picks right now:\n\n💰 <strong>Nothing Phone 4a</strong> — $399 · Excellent value\n💰 <strong>Redmi Note 17 Pro</strong> — $349 · Camera powerhouse\n💰 <strong>Galaxy A58</strong> — $375 · Samsung reliability\n\nAll three offer flagship-level cameras at mid-range prices.'},
+  'laptop':{text:'Top laptop recommendations:\n\n💻 <strong>MacBook Air M4</strong> — $1,099 · Best for students/creatives\n💻 <strong>Dell XPS 15</strong> — $1,299 · Best Windows laptop\n💻 <strong>Lenovo ThinkPad X1 Carbon</strong> — $999 · Best for business\n\nFor video editing, go MacBook or Dell XPS with dedicated GPU.'},
+  'speaker':{text:'Best wireless speakers:\n\n🔊 <strong>JBL Boombox 4</strong> — $449 · Loudest, best bass, outdoor\n🔊 <strong>Marshall Woburn III</strong> — $399 · Premium home sound\n🔊 <strong>Bose SoundLink Max</strong> — $299 · Balanced portable\n🔊 <strong>JBL Charge 6</strong> — $179 · Best under $200'},
+  'earbuds':{text:'Best wireless earbuds in 2026:\n\n🎧 <strong>AirPods Pro 3</strong> — $249 · Best for iPhone users\n🎧 <strong>Sony WF-1000XM6</strong> — $279 · Best ANC earbuds\n🎧 <strong>Galaxy Buds3 Pro</strong> — $229 · Best for Samsung\n🎧 <strong>Nothing Ear (3)</strong> — $149 · Best value'},
+  'uganda':{text:'Best phones available in Uganda right now (Kampala market):\n\n🇺🇬 <strong>Samsung Galaxy A35</strong> — ~UGX 1.3M · Very popular\n🇺🇬 <strong>Tecno Camon 30 Pro</strong> — ~UGX 900K · Local favourite\n🇺🇬 <strong>iPhone 13</strong> — ~UGX 1.4M · Refurb deals at Gadget Genesis\n🇺🇬 <strong>Infinix Note 40 Pro</strong> — ~UGX 850K · Best battery\n\nAll available at Gadget Genesis (Kooki Towers, Kampala).'},
+  'default':{text:'Thanks for your question! I\'m searching our database...\n\nBased on what you\'ve described, I\'d recommend:\n\n1. <strong>Check our Trending Products</strong> — updated weekly by our team\n2. <strong>Use the Compare tool</strong> — side-by-side specs\n3. <strong>Read our expert reviews</strong> — for in-depth analysis\n\nCan you tell me more? (budget, brand preference, use case)'}
+};
+function getAiResponse(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('camera')||m.includes('photo'))return aiResponses.camera;
+  if(m.includes('budget')||m.includes('cheap')||m.includes('affordable'))return aiResponses.budget;
+  if(m.includes('laptop')||m.includes('computer')||m.includes('macbook'))return aiResponses.laptop;
+  if(m.includes('speaker')||m.includes('boombox')||m.includes('jbl'))return aiResponses.speaker;
+  if(m.includes('earbuds')||m.includes('airpods')||m.includes('ear'))return aiResponses.earbuds;
+  if(m.includes('uganda')||m.includes('kampala')||m.includes('ugx'))return aiResponses.uganda;
+  return aiResponses.default;
+}
+function sendAiMsg(preset){
+  const input=document.getElementById('ai-input');
+  const msg=preset||input.value.trim();
+  if(!msg)return;
+  input.value='';
+  const container=document.getElementById('ai-messages');
+  document.getElementById('ai-suggested').style.display='none';
+  container.innerHTML+=`<div class="msg-user"><div class="msg-bubble-user">${msg}</div></div>`;
+  const typingId='typing-'+Date.now();
+  container.innerHTML+=`<div class="msg-ai" id="${typingId}"><div class="ai-avatar">T</div><div class="msg-bubble-ai"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;
+  container.scrollTop=container.scrollHeight;
+  setTimeout(()=>{
+    const resp=getAiResponse(msg);
+    const typing=document.getElementById(typingId);
+    if(typing)typing.remove();
+    container.innerHTML+=`<div class="msg-ai"><div class="ai-avatar">T</div><div class="msg-bubble-ai">${resp.text.replace(/\n/g,'<br>')}</div></div>`;
+    container.scrollTop=container.scrollHeight;
+  },1400);
+}
+
+// ── Toast ─────────────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── Init ──────────────────────────────────────────
+renderHomeCompare();
+</script>
+</body>
+</html>
